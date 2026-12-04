@@ -15,7 +15,9 @@ function paradas() {
   return secoes.map((s, i) => i === 0 ? 0 : Math.min(s.getBoundingClientRect().top + scrollY - topo.offsetHeight, fim - (ultimo - i)));
 }
 function rolar() {
-  const p = paradas(), y = scrollY;
+  const y = scrollY;
+  topo.classList.toggle('rolada', y > 8);
+  const p = paradas();
   let i = 0;
   while (i < ultimo - 1 && y >= p[i + 1] - 2) i++;
   const trecho = Math.min(Math.max((y - p[i]) / (p[i + 1] - p[i] || 1), 0), 1);
@@ -82,12 +84,20 @@ trilho.addEventListener('click', e => {
 $$('.pedir, .chamada .botao, .social').forEach(b => b.addEventListener('click', e => {
   const r = b.getBoundingClientRect();
   folhas(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+  if (b.classList.contains('pedir')) $('#contato').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
 }));
 
 /* brotos do rodapé */
 const jardim = $('.jardim');
-jardim.innerHTML = [46, 72, 38, 96, 54, 80, 42, 110, 50, 68, 36, 88, 48].map((tam, i) =>
-  `<svg viewBox="0 0 220 220" style="--s:clamp(${Math.round(tam * .6)}px,${(tam / 13).toFixed(1)}vw,${tam}px);--d:${i * 70}ms"><use href="#zila-broto" width="220" height="220"/></svg>`).join('');
+const tons = ['#2B6221', '#3A762B', '#224E1A', '#2B6221', '#428232'];
+jardim.innerHTML = [54, 86, 44, 112, 62, 96, 48, 128, 58, 82, 42, 104, 56].map((tam, i) =>
+  `<svg viewBox="0 0 228 164" style="--s:clamp(${Math.round(tam * .6)}px,${(tam / 12.5).toFixed(1)}vw,${tam}px);--d:${i * 70}ms;--v:${(2.9 + (i % 4) * .45).toFixed(2)}s;--tom:${tons[i % tons.length]}"><use href="#zila-folhas"/></svg>`).join('');
+jardim.addEventListener('click', e => {
+  const broto = e.target.closest('svg');
+  if (!broto) return;
+  const r = broto.getBoundingClientRect();
+  folhas(r.left + r.width / 2, r.top + r.height * .4);
+});
 
 /* anima o jardim e a logo quando aparecem na tela */
 const aoAparecer = new IntersectionObserver(entradas => entradas.forEach(e => {
