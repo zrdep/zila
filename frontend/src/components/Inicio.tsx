@@ -122,14 +122,20 @@ export default function Inicio({ folhas, onPedir }: Props) {
           r: d * 16,
           o: limitar(1.7 - ad),
         };
-        /* final: todos lado a lado, retos e com presença */
-        const fila = {
-          x: (i - 1) * (celular ? 96 : 118),
-          y: celular ? -14 : -16,
-          s: celular ? 0.54 : 0.76,
-          r: 0,
-          o: 1,
-        };
+        /* final: no desktop, os 3 lado a lado; no celular, 2 em cima + 1 embaixo */
+        const fila = celular
+          ? [
+              { x: -46, y: -62, s: 0.52, r: 0, o: 1 },
+              { x: 46, y: -62, s: 0.52, r: 0, o: 1 },
+              { x: 0, y: 8, s: 0.56, r: 0, o: 1 },
+            ][i]
+          : {
+              x: (i - 1) * 118,
+              y: -16,
+              s: 0.76,
+              r: 0,
+              o: 1,
+            };
         const a = intro;
         const pos = {
           x: mix(mix(leque.x, roda.x, a), fila.x, fim),
@@ -228,15 +234,6 @@ export default function Inicio({ folhas, onPedir }: Props) {
           ))}
         </div>
 
-        {/* nomes gigantes vazados que deslizam atrás dos buquês */}
-        <div className="nomes" aria-hidden="true">
-          {BUQUES.map((b, i) => (
-            <span key={b.nome} ref={(el) => (nomeRefs.current[i] = el)}>
-              {b.nome}
-            </span>
-          ))}
-        </div>
-
         {/* abertura */}
         <div className="abertura" {...(fase !== 'abertura' ? { inert: '' } : {})}>
           <h1>
@@ -277,6 +274,14 @@ export default function Inicio({ folhas, onPedir }: Props) {
         {/* palco com os buquês */}
         <div className="palco">
           <span className="sol" aria-hidden="true"></span>
+          {/* nomes gigantes vazados por cima do círculo e atrás dos buquês */}
+          <div className="nomes" aria-hidden="true">
+            {BUQUES.map((b, i) => (
+              <span key={b.nome} ref={(el) => (nomeRefs.current[i] = el)}>
+                {b.nome}
+              </span>
+            ))}
+          </div>
           <div className="palco-giro" ref={giroRef}>
             {BUQUES.map((b, i) => (
               <button
