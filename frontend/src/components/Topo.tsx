@@ -29,10 +29,16 @@ export default function Topo({ topoRef, trilhoRef, onPedir }: Props) {
       <nav aria-label="Principal">
         <div className="trilho" ref={trilhoRef}>
           <svg className="caule" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="caule-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#2B6221" />
+                <stop offset="100%" stopColor="#7BB347" />
+              </linearGradient>
+            </defs>
             <path d={CAULE} />
           </svg>
           <svg className="caule vivo" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
-            <path d={CAULE} />
+            <path d={CAULE} stroke="url(#caule-grad)" />
           </svg>
           <span className="polen" aria-hidden="true"></span>
           {SECOES.map((s, i) => (
