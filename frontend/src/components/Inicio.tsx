@@ -122,12 +122,12 @@ export default function Inicio({ folhas, onPedir }: Props) {
           r: d * 16,
           o: limitar(1.7 - ad),
         };
-        /* final: todos lado a lado */
+        /* final: todos lado a lado, retos e com presença */
         const fila = {
-          x: (i - 1) * (celular ? 86 : 108),
-          y: celular ? 4 : 2,
-          s: celular ? 0.44 : 0.58,
-          r: (i - 1) * 5,
+          x: (i - 1) * (celular ? 96 : 118),
+          y: celular ? -14 : -16,
+          s: celular ? 0.54 : 0.76,
+          r: 0,
           o: 1,
         };
         const a = intro;
@@ -288,6 +288,11 @@ export default function Inicio({ folhas, onPedir }: Props) {
                 aria-label={`Buquê ${b.nome}`}
                 onClick={(e) => aoClicarBuque(i, e)}
               >
+                <span
+                  className="buque-halo"
+                  style={{ '--halo': b.cor } as CSSProperties}
+                  aria-hidden="true"
+                />
                 <img
                   src={b.img}
                   alt=""
@@ -325,7 +330,7 @@ export default function Inicio({ folhas, onPedir }: Props) {
         {/* final: todos lado a lado */}
         <div className="final" {...(fase !== 'final' ? { inert: '' } : {})}>
           <h2>Qual combina com você?</h2>
-          <p>Montamos na hora, com flores do dia. É só escolher e chamar a gente.</p>
+          <p>Montamos na hora com flores do dia. Escolha o seu e chame a gente.</p>
           <button type="button" className="botao" onClick={onPedir}>
             <svg className="icone-btn" viewBox="0 0 228 164" aria-hidden="true">
               <use href="#zila-folhas" />
