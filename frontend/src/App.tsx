@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react';
 import Sprite from './components/Sprite';
 import Topo from './components/Topo';
 import Rodape from './components/Rodape';
+import Inicio from './components/Inicio';
 import { useFolhas } from './hooks/useFolhas';
 import { useTrilho } from './hooks/useTrilho';
 import { useProtecao } from './hooks/useProtecao';
@@ -31,7 +32,7 @@ export default function App() {
 
       {/* ================= CONTEÚDO ================= */}
       <main>
-        <section id="inicio"></section>
+        <Inicio folhas={soltar} onPedir={aoPedir} />
         <section id="flores"></section>
         <section id="sobre"></section>
       </main>
